@@ -48,10 +48,10 @@ export function createMediaMirror(options?: MediaMirrorOptions): MediaMirror {
 
   const mirrorUrl = (sourceUrl: string) => {
     return cached(mirrorCache, `url:${sourceUrl}`, async () => {
-      const key = createKey(sourceUrl);
-      const path = `${MEDIA_DIRECTORY}/${key}`;
-
       try {
+        const key = createKey(sourceUrl);
+        const path = `${MEDIA_DIRECTORY}/${key}`;
+
         const mirrored = await listMirrored();
         if (!mirrored.has(key)) {
           await withUploadSlot(() => copyToStorage(sourceUrl, path));
